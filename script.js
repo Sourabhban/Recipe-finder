@@ -86,7 +86,7 @@ class RecipeFinder {
         this.showLoading();
         
         try {
-            // Using TheMealDB API which is free and doesn't require an API key
+            // TheMealDB API, no key needed
             const response = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${query}`);
             const data = await response.json();
             
@@ -117,7 +117,7 @@ class RecipeFinder {
         this.showLoading();
         
         try {
-            // Using TheMealDB API to filter by category
+            // get recipes of this category
             const response = await fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?c=${category}`);
             const data = await response.json();
             
@@ -145,8 +145,7 @@ class RecipeFinder {
     handleFilterChange() {
         const query = this.searchInput.value.trim();
         if (query) {
-            // In a real implementation, we would apply filters here
-            // For now, we'll just trigger a new search
+            // TODO: apply the filters, right now it only searches again
             this.searchRecipes(query);
         }
     }
@@ -162,7 +161,7 @@ class RecipeFinder {
         
         this.hideNoResults();
         
-        // Show personalized recommendations if we're on the main search page and have favorites
+        // show recommendations only on the search page
         if (this.searchPage.classList.contains('d-none') === false && this.favorites.length > 0) {
             this.showPersonalizedRecommendations();
         }
